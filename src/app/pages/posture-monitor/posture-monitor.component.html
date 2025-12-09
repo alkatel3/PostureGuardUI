@@ -1,0 +1,73 @@
+<app-video
+  [isCameraOn]="isCameraOn"
+  [showCanvas]="false"
+  [showVideo]="false"
+  [framesPerSecond]="framesPerSecond"
+  (frameCaptured)="onFrameCaptured($event)">
+</app-video>
+
+<div class="flex gap-6 w-full p-5 box-border min-w-0">
+
+  <div class="flex-2 flex flex-col gap-4 min-w-0">
+    @if(!lastResult){
+        <div class="px-4 py-4 text-[1.3rem] font-bold text-center rounded-xl text-white bg-gray-400">
+          Start monitoring
+        </div>
+    }
+    @else if(lastResult.isCorrectPosture){
+      <div class="px-4 py-4 text-[1.3rem] font-bold text-center rounded-xl text-white bg-green-500">
+        Correct fit
+      </div>
+    }
+    @else {
+      <div class="px-4 py-4 text-[1.3rem] font-bold text-center rounded-xl text-white bg-red-600">
+        Incorrect fit
+      </div>
+    }
+
+  <div class="bg-white rounded-[14px] shadow-md flex h-[calc(100vh-12rem)]">
+    <img
+      class="w-full h-full rounded-[10px] object-contain"
+      [src]="lastResult?.imageBase64 || 'assets/user.png'"
+      alt="preview"/>
+  </div>
+
+  </div>
+
+  <div class="flex-1 flex flex-col gap-5 min-w-0">
+    <button class="w-full bg-purple-700 hover:bg-purple-800 text-white px-5 py-[18px] text-[1.2rem] font-bold rounded-xl cursor-pointer transition-colors duration-200" (click)="isCameraOn ? stopCamera() : startCamera()">
+      {{isCameraOn ? 'STOP MONITORING' : 'START MONITORING'}}
+    </button>
+
+    <label for="showSkeleton" class="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-[#faf9fd] shadow-2xl cursor-pointer hover:bg-slate-50 transition-colors border border-purple-700" >
+      <input id="showSkeleton" type="checkbox" [(ngModel)]="showSkeleton" class="size-6 accent-purple-600" />
+      <span class="text-xl">Show skeleton</span>
+    </label>
+
+    <div class="text-xl shadow p-2 border border-purple-700  rounded-xl">      
+      Сomments are displayed here.
+      <div class="mt-2 flex flex-col gap-2 h-[180px] overflow-y-scroll border border-gray-300 rounded-l p-2">
+        @for (warning of lastResult?.warnings; track $index) {
+        <div class="relative m-0 pl-8 pr-3 py-2 rounded-[10px] text-[13px] leading-[1.4]
+                    bg-amber-50 text-amber-800 border border-amber-300 shadow-sm">
+
+          <span class="absolute left-2 top-1/2 -translate-y-1/2
+                      w-4 h-4 rounded-full bg-amber-500 text-white
+                      text-[11px] font-bold flex items-center justify-center">
+            !
+          </span>
+          {{warning}}
+        </div>
+        }
+      </div>
+    </div>
+    <div #scrollContainer class="h-[180px] shadow-2xl flex flex-col border border-purple-700 rounded-xl overflow-x-auto">
+      <div class="flex-1 flex items-end gap-0.5 px-1 min-w-full w-max max-h-full border-b-10 border-b-green-500 border-t-10 border-t-red-600 ">
+        @for (point of points; track $index) {
+          <div class="w-2 min-w-[3px] bg-purple-400 rounded-t-sm  max-h-full"
+               [ngStyle]="{ height: ((point || 1) > 162 ? 162 : (point || 1)) + 'px' }"></div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

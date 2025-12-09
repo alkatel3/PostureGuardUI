@@ -1,0 +1,23 @@
+<div class="mx-60 py-10">
+    <!-- <h1 class="text-3xl font-bold">All Users</h1> -->
+    <div class="shadow-md text-left rounded-md mt-4">
+        <table class="w-full rounded-md">
+            <thead>
+                <tr>
+                    <th class="px-4 border py-2">Happend on</th>
+                    <th class="px-4 border py-2">Duration</th>
+                    <th class="px-4 border py-2">Warning</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (warning of warnings$ | async; track warning.id) {
+                    <tr>
+                        <td class="border px-4 py-2">{{warning.happenedOn | date:'dd.MM.yyyy HH:mm:ss'}}</td>
+                        <td class="border px-4 py-2">{{warning.durationSeconds | duration}}</td>
+                        <td class="border px-4 py-2">{{warning.badPostureWarning.text}}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
